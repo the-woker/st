@@ -14,59 +14,61 @@
   in {
     packages = forAllSystems (system: let
       pkgs = nixpkgs.legacyPackages.${system};
-    in {
-      default = pkgs.stdenv.mkDerivation {
-        pname = "st-wl";
-        version = "0.9.3";
+      mkStWl = {conf ? null}:
+        pkgs.stdenv.mkDerivation {
+          pname = "st-wl";
+          version = "0.9.3";
 
-        src = self;
+          src = self;
 
-        nativeBuildInputs = with pkgs; [
-          pkg-config
-          wayland-scanner
-          ncurses # provides `tic` for `make install`
-        ];
+          postPatch = ''
+            ${pkgs.lib.optionalString (conf != null) "cp ${conf} config.def.h"}
+            if [ -f config.h ]; then
+              cp config.h config.def.h
+            fi
+          '';
 
-        buildInputs = with pkgs; [
-          wayland
-          wayland-protocols
-          libxkbcommon
-          pixman
-          fontconfig
-          freetype
-          harfbuzz
-          imlib2
-          zlib
-          libdrm
-          xorg.libX11
-        ];
+          nativeBuildInputs = with pkgs; [
+            pkg-config
+            wayland-scanner
+            ncurses
+          ];
 
-        makeFlags = [
-          "PREFIX=$(out)"
-          "MANPREFIX=$(out)/share/man"
-        ];
+          buildInputs = with pkgs; [
+            wayland
+            wayland-protocols
+            libxkbcommon
+            pixman
+            fontconfig
+            freetype
+            harfbuzz
+            imlib2
+            zlib
+            libdrm
+            libX11
+          ];
 
-        preInstall = ''
-          export TERMINFO=$out/share/terminfo
-          mkdir -p $TERMINFO
-        '';
+          makeFlags = [
+            "PREFIX=$(out)"
+            "MANPREFIX=$(out)/share/man"
+          ];
 
-        meta = with pkgs.lib; {
-          description = "Simple terminal implementation for Wayland";
-          homepage = "https://github.com";
-          license = licenses.mit;
-          platforms = platforms.linux;
-          mainProgram = "st-wl";
+          preInstall = ''
+            export TERMINFO=$out/share/terminfo
+            mkdir -p $TERMINFO
+          '';
+
+          meta = with pkgs.lib; {
+            description = "Simple terminal implementation for Wayland";
+            homepage = "https://github.com";
+            license = licenses.mit;
+            platforms = platforms.linux;
+            mainProgram = "st-wl";
+          };
         };
-      };
-    });
-
-    devShells = forAllSystems (system: let
-      pkgs = nixpkgs.legacyPackages.${system};
     in {
-      default = pkgs.mkShell {
-        inputsFrom = [self.packages.${system}.default];
-      };
+      default = mkStWl {};
+      inherit mkStWl;
     });
   };
 }
