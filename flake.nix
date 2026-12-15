@@ -22,10 +22,8 @@
           src = self;
 
           postPatch = ''
-            ${pkgs.lib.optionalString (conf != null) "cp ${conf} config.def.h"}
-            if [ -f config.h ]; then
-              cp config.h config.def.h
-            fi
+            if [ -f config.h ]; then cp config.h config.def.h; fi
+            if [ -f patches.h ]; then cp patches.h patches.def.h; fi
           '';
 
           nativeBuildInputs = with pkgs; [
