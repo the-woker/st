@@ -174,7 +174,7 @@ unsigned int tabspaces = 8;
 
 #if ALPHA_PATCH
 /* bg opacity */
-#define DEFAULT_ALPHA 0.95
+#define DEFAULT_ALPHA 0.0
 float alpha = DEFAULT_ALPHA;
 uint8_t term_alpha = (uint8_t)(DEFAULT_ALPHA*255.0);
 #if ALPHA_GRADIENT_PATCH
@@ -182,7 +182,7 @@ float grad_alpha = 0.54; //alpha value that'll change
 float stat_alpha = 0.46; //constant alpha value that'll get added to grad_alpha
 #endif // ALPHA_GRADIENT_PATCH
 #if ALPHA_FOCUS_HIGHLIGHT_PATCH
-float alphaUnfocused = 0.75;
+float alphaUnfocused = 0.0;
 /* Cells with this exact background (0xRRGGBB) are drawn with the default
  * background color at alphaUnfocused. Pair it with tmux to dim inactive panes:
  *   set -g window-style        'bg=#010203'
@@ -226,9 +226,10 @@ static const char *colorname[] = {
 	[255] = 0,
 
 	/* more colors can be added after 255 to use with DefaultXX */
+	/* more colors can be added after 255 to use with DefaultXX */
 	"#add8e6", /* 256 -> cursor */
 	"#555555", /* 257 -> rev cursor*/
-	"#300a24", /* 258 -> bg */
+	"#000000", /* 258 -> bg */
 	"#e5e5e5", /* 259 -> fg */
 };
 
