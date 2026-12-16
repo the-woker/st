@@ -35,7 +35,7 @@ char *argv0;
 #include "graphics.h"
 #endif // KITTY_GRAPHICS_PATCH
 
-static char *font = "monospace:pixelsize=13:antialias=true:autohint=true";
+static char *font = "JetBrainsMono Nerd Font Mono:pixelsize=13:antialias=true:autohint=true";
 
 #if SIXEL_PATCH
 #include "sixel.h"
@@ -2369,12 +2369,12 @@ static void wldrawCharacter(Glyph g, int x, int y)
 	/* Clean up the region we want to draw to. */
 	{
 		uint32_t cellbg = bg;
-		uint32_t cellalpha = bgalpha();
+		uint32_t cellalpha = (bg == dc.col[defaultbg]) ? bgalpha() : 0xFF;
 		#if ALPHA_PATCH && ALPHA_FOCUS_HIGHLIGHT_PATCH
 		/* sentinel background, e.g. an inactive tmux pane */
 		if (unfocusedpanebg >= 0 && (bg & 0x00FFFFFF) == (uint32_t)unfocusedpanebg) {
 			cellbg = dc.col[defaultbg];
-			cellalpha = MIN(cellalpha, term_alpha_unfocused);
+			cellalpha = MIN(bgalpha(), term_alpha_unfocused);
 		}
 		#endif // ALPHA_FOCUS_HIGHLIGHT_PATCH
 		wld_fill_rectangle(wld.renderer, (cellbg & (cellalpha << 24)) | (cellbg & 0x00FFFFFF), winx, winy, width, win.ch);
