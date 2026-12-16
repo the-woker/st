@@ -8,6 +8,7 @@
 
 #define DEFAULTFONTSIZE 13
 
+
 #if FONT2_PATCH
 /* Spare fonts */
 static char *font2[] = {

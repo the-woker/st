@@ -35,7 +35,7 @@ char *argv0;
 #include "graphics.h"
 #endif // KITTY_GRAPHICS_PATCH
 
-static char *font = "JetBrainsMono Nerd Font:antialias=true:hintstyle=hintfull";
+static char *font = "monospace:pixelsize=13:antialias=true:autohint=true";
 
 #if SIXEL_PATCH
 #include "sixel.h"
