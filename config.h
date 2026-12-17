@@ -203,26 +203,27 @@ char *xdndescchar = " !\"#$&'()*;<>?[\\]^`{|}~";
 #endif // DRAG_AND_DROP_PATCH
 
 /* Terminal colors (16 first used in escape sequence) */
+
 static const char *colorname[] = {
 	/* 8 normal colors */
-	[0] = "#161213", /* black   (black_mid)   */
-	[1] = "#d40000", /* red     (red_bright)  */
-	[2] = "#b80404", /* green   (crimson)     */
-	[3] = "#ff3b47", /* yellow  (red_glow)    */
-	[4] = "#850505", /* blue    (red_deep)    */
-	[5] = "#a30505", /* magenta (dark crimson)*/
-	[6] = "#d40000", /* cyan    (red_bright)  */
+	[0] = "#161213", /* black   (black_mid)      */
+	[1] = "#d40000", /* red     (red_bright)     */
+	[2] = "#e8d5d6", /* green   (warm pale rose - readable strings) */
+	[3] = "#f0eded", /* yellow  (white - readable quotes/warnings) */
+	[4] = "#d40000", /* blue    (red_bright - fastfetch/folders) */
+	[5] = "#a30505", /* magenta (dark crimson)   */
+	[6] = "#ff3b47", /* cyan    (red_glow - fastfetch highlights) */
 	[7] = "#d4cfcf", /* white   (soft off-white) */
 
 	/* 8 bright colors */
-	[8]  = "#221b1d", /* black   (black_soft)  */
-	[9]  = "#ff3b47", /* red     (red_glow)    */
-	[10] = "#e61923", /* green   (vivid red)   */
-	[11] = "#ff6b74", /* yellow  (light glow)  */
-	[12] = "#d40000", /* blue    (red_bright)  */
-	[13] = "#ff3b47", /* magenta (red_glow)    */
-	[14] = "#ff3b47", /* cyan    (red_glow)    */
-	[15] = "#f0eded", /* white   (white)       */
+	[8]  = "#6e6769", /* black   (bright slate - readable git comments) */
+	[9]  = "#ff3b47", /* red     (red_glow)       */
+	[10] = "#f0eded", /* green   (white)          */
+	[11] = "#ffb3b8", /* yellow  (soft pastel red) */
+	[12] = "#ff3b47", /* blue    (red_glow)       */
+	[13] = "#ff3b47", /* magenta (red_glow)       */
+	[14] = "#ff6b74", /* cyan    (light red glow) */
+	[15] = "#f0eded", /* white   (white)          */
 
 	[255] = 0,
 
@@ -232,6 +233,7 @@ static const char *colorname[] = {
 	"#09090b", /* 258 -> bg (ink) */
 	"#f0eded", /* 259 -> fg (white) */
 };
+
 
 
 /*
