@@ -22,7 +22,13 @@
           src = self;
 
           postPatch = ''
-            if [ -f config.h ]; then cp config.h config.def.h; fi
+            ${pkgs.lib.optionalString (conf != null) ''
+              cp ${conf} config.h
+              cp ${conf} config.def.h
+            ''}
+            ${pkgs.lib.optionalString (conf == null) ''
+              if [ -f config.h ]; then cp config.h config.def.h; fi
+            ''}
             if [ -f patches.h ]; then cp patches.h patches.def.h; fi
           '';
 
