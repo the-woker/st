@@ -208,21 +208,21 @@ static const char *colorname[] = {
 	/* 8 normal colors */
 	[0] = "#161213", /* black   (black_mid)      */
 	[1] = "#d40000", /* red     (red_bright)     */
-	[2] = "#e8d5d6", /* green   (warm pale rose - readable strings) */
-	[3] = "#f0eded", /* yellow  (white - readable quotes/warnings) */
+	[2] = "#d99ea1", /* green   (deeper rose - readable strings) */
+	[3] = "#ff858d", /* yellow  (coral red - readable warnings) */
 	[4] = "#d40000", /* blue    (red_bright - fastfetch/folders) */
 	[5] = "#a30505", /* magenta (dark crimson)   */
 	[6] = "#ff3b47", /* cyan    (red_glow - fastfetch highlights) */
-	[7] = "#d4cfcf", /* white   (soft off-white) */
+	[7] = "#c7bcbd", /* white   (medium warm grey) */
 
 	/* 8 bright colors */
-	[8]  = "#6e6769", /* black   (bright slate - readable git comments) */
+	[8]  = "#4d4245", /* black   (deep slate - past commands/comments) */
 	[9]  = "#ff3b47", /* red     (red_glow)       */
-	[10] = "#f0eded", /* green   (white)          */
-	[11] = "#ffb3b8", /* yellow  (soft pastel red) */
+	[10] = "#e8d5d6", /* green   (warm pale rose) */
+	[11] = "#ff707a", /* yellow  (saturated pastel red) */
 	[12] = "#ff3b47", /* blue    (red_glow)       */
 	[13] = "#ff3b47", /* magenta (red_glow)       */
-	[14] = "#ff6b74", /* cyan    (light red glow) */
+	[14] = "#ff525d", /* cyan    (vivid red glow) */
 	[15] = "#f0eded", /* white   (white)          */
 
 	[255] = 0,
@@ -231,7 +231,7 @@ static const char *colorname[] = {
 	"#ff3b47", /* 256 -> cursor (red_glow) */
 	"#221b1d", /* 257 -> rev cursor (black_soft) */
 	"#09090b", /* 258 -> bg (ink) */
-	"#f0eded", /* 259 -> fg (white) */
+	"#e6dfdf", /* 259 -> fg (slightly softer white) */
 };
 
 
