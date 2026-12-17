@@ -205,33 +205,32 @@ char *xdndescchar = " !\"#$&'()*;<>?[\\]^`{|}~";
 /* Terminal colors (16 first used in escape sequence) */
 static const char *colorname[] = {
 	/* 8 normal colors */
-	[0] = "#2d2d2d", /* black   */
-	[1] = "#f2777a", /* red     */
-	[2] = "#99cc99", /* green   */
-	[3] = "#ffcc66", /* yellow  */
-	[4] = "#6699cc", /* blue    */
-	[5] = "#cc99cc", /* magenta */
-	[6] = "#66cccc", /* cyan    */
-	[7] = "#d3d0c8", /* white   */
+	[0] = "#161213", /* black   (black_mid)   */
+	[1] = "#d40000", /* red     (red_bright)  */
+	[2] = "#b80404", /* green   (crimson)     */
+	[3] = "#ff3b47", /* yellow  (red_glow)    */
+	[4] = "#850505", /* blue    (red_deep)    */
+	[5] = "#a30505", /* magenta (dark crimson)*/
+	[6] = "#d40000", /* cyan    (red_bright)  */
+	[7] = "#d4cfcf", /* white   (soft off-white) */
 
 	/* 8 bright colors */
-	[8]  = "#747369", /* black   */
-	[9]  = "#f2777a", /* red     */
-	[10] = "#99cc99", /* green   */
-	[11] = "#ffcc66", /* yellow  */
-	[12] = "#6699cc", /* blue    */
-	[13] = "#cc99cc", /* magenta */
-	[14] = "#66cccc", /* cyan    */
-	[15] = "#f2f0ec", /* white   */
+	[8]  = "#221b1d", /* black   (black_soft)  */
+	[9]  = "#ff3b47", /* red     (red_glow)    */
+	[10] = "#e61923", /* green   (vivid red)   */
+	[11] = "#ff6b74", /* yellow  (light glow)  */
+	[12] = "#d40000", /* blue    (red_bright)  */
+	[13] = "#ff3b47", /* magenta (red_glow)    */
+	[14] = "#ff3b47", /* cyan    (red_glow)    */
+	[15] = "#f0eded", /* white   (white)       */
 
 	[255] = 0,
 
 	/* more colors can be added after 255 to use with DefaultXX */
-	/* more colors can be added after 255 to use with DefaultXX */
-	"#add8e6", /* 256 -> cursor */
-	"#555555", /* 257 -> rev cursor*/
-	"#000000", /* 258 -> bg */
-	"#e5e5e5", /* 259 -> fg */
+	"#ff3b47", /* 256 -> cursor (red_glow) */
+	"#221b1d", /* 257 -> rev cursor (black_soft) */
+	"#09090b", /* 258 -> bg (ink) */
+	"#f0eded", /* 259 -> fg (white) */
 };
 
 
